@@ -33,7 +33,7 @@ public class SunriseAndSunset : MonoBehaviour
         frametime = Time.deltaTime;
         Debug.Log("frame time sunrise sunset: "+ frametime);
         //transform.rotation = Quaternion.LookRotation(new Vector3(sunx+(xInc*frametime),suny,sunz), new Vector3(0,0,0));
-        transform.Rotate(Vector3.up*daytime);
+        transform.Rotate(new Vector3(1,.5f,0)*daytime);
         timepast += frametime;
        /* if(timepast> daytime)
         {
