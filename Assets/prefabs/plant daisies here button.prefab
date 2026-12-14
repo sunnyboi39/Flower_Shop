@@ -242,3 +242,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::plant_flower
   flower: {fileID: 297496146921515749, guid: 9f98200b4f3a4e34eb4dee22355dfd27, type: 3}
+  growthtime: 5
