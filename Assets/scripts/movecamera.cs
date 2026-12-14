@@ -6,6 +6,7 @@ public class movecamera : MonoBehaviour
     float currentRx;
     float currentRy;
     float currentRz;
+   
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -38,7 +39,7 @@ public class movecamera : MonoBehaviour
         if (Input.GetKey(KeyCode.RightArrow))//turning head to the right, for some reason the x and y axis for rotaion is flipped, idk why maybe it was the way a built my scene
         {
 
-            transform.Rotate(0, moveSpeed, 0, Space.World);
+            transform.Rotate(Camera.main.transform.up*moveSpeed, Space.Self);
    
 
 
@@ -46,9 +47,23 @@ public class movecamera : MonoBehaviour
         if (Input.GetKey(KeyCode.LeftArrow))
         {
             //transform.rotation =Quaternion.Slerp(transform.rotation,  Quaternion.Euler(new Vector3(transform.rotation.x, transform.rotation.y+moveSpeed, transform.rotation.z)),1f);
-            transform.Rotate(0, -moveSpeed, 0, Space.World);
+            transform.Rotate(Camera.main.transform.up * -moveSpeed, Space.Self);
         }
 
+      /*?*if (Input.GetKey(KeyCode.W)) { 
+
+            transform.Rotate(new Vector3(1 * -moveSpeed, 0,0));
+
+
+
+        }
+        if (Input.GetKey(KeyCode.S))
+        {
+            //transform.rotation =Quaternion.Slerp(transform.rotation,  Quaternion.Euler(new Vector3(transform.rotation.x, transform.rotation.y+moveSpeed, transform.rotation.z)),1f);
+            transform.Rotate(new Vector3(1 * moveSpeed, 0,0));
+        }*/
+
     }
+
 }
 //https://www.geeksforgeeks.org/c-sharp/input-handling-keyboard-mouse-in-unity/

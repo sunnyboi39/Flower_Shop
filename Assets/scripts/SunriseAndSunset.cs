@@ -4,7 +4,8 @@ public class SunriseAndSunset : MonoBehaviour
 {
     // making diectional light rotate in a full circle in a certain amount of time
     //public GameObject sun;
-    public float daytime;// amount of time a day will last in seconds
+    public float daytime;// speed of rotation
+   
     int shortHand = 0;//hour of the day
     int longHand = 0;//minute of the hour
     float timepast = 0;
@@ -31,9 +32,9 @@ public class SunriseAndSunset : MonoBehaviour
         float suny = transform.rotation.y;
         float sunz = transform.rotation.z;
         frametime = Time.deltaTime;
-        Debug.Log("frame time sunrise sunset: "+ frametime);
+        //Debug.Log("frame time sunrise sunset: "+ frametime);
         //transform.rotation = Quaternion.LookRotation(new Vector3(sunx+(xInc*frametime),suny,sunz), new Vector3(0,0,0));
-        transform.Rotate(new Vector3(1,.7f,0)*daytime);
+        transform.Rotate(new Vector3(1,.7f,0)*(daytime));
         timepast += frametime;
        /* if(timepast> daytime)
         {
