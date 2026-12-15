@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 public class plant_flower : MonoBehaviour
 {
@@ -14,14 +15,15 @@ public class plant_flower : MonoBehaviour
     bool timerstarted = false;// trigger the timer for flower to grow
     public static bool ispicked = true;
     float timetracker = 0;
-    
+    public TMP_Text feedback;
+    float feedbacktime=2;
     
     //resource tracking variables 
     public TMP_Text money;
     public TMP_Dropdown seeds;
     public TMP_Dropdown flowers;
     public static int moneyVal = 100;
-    public static int seedsVal = 0;
+    public static int[] seedsVal = {0,0,0,0 };
     public static int flowersVal = 0;
 
     void Start()
@@ -54,10 +56,18 @@ public class plant_flower : MonoBehaviour
         if (Input.GetMouseButtonDown(0))// when clicked delete button and replace with plants after some time
         {
 
-            
-            transform.position = new Vector3(x,-100,z);
-            waitflower();
-            ispicked = false;
+            if (seedsVal[0] >= 4)
+            {
+                transform.position = new Vector3(x, -100, z);
+                seedsVal[0] -= 4;
+                waitflower();
+                ispicked = false;
+            }
+            else
+            {
+                feedback.text = "not enough seeds!";
+                feedbacktimer();
+            }
 
 
 
@@ -102,9 +112,23 @@ public class plant_flower : MonoBehaviour
    {
         Debug.Log("waitflower called");
         ispicked = false;
+
         if (!IsInvoking(nameof(flowerInstantiator))){//
             Invoke(nameof(flowerInstantiator), growthtime);
         }
 
+    }
+
+    void feedbackclear()
+    {
+        
+        feedback.text = "";
+        
+    }
+    void feedbacktimer()
+    {
+        if (!IsInvoking(nameof(feedbackclear))){
+            Invoke(nameof(feedbackclear), feedbacktime);
+        }
     }
 }
