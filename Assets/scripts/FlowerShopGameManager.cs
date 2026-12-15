@@ -4,13 +4,14 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     //resource tracking variables 
+    
+    public static GameManager Instance { get; private set; }
     public TMP_Text money;
     public TMP_Dropdown seeds;
     public TMP_Dropdown flowers;
-    public static int moneyVal = 100;
-    public static int seedsVal = 0;
-    int flowersVal = 0;
-    public static GameManager Instance { get; private set; }
+   // public static int moneyVal = 100;
+    //public static int seedsVal = 0;
+    //public static int flowersVal = 0;
 
     private void Awake()
     {
