@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 public class plant_flower : MonoBehaviour
 {
@@ -11,8 +12,18 @@ public class plant_flower : MonoBehaviour
     public float growthtime;// the time it takes for flower to grow. once the time is up flowers will appear
     string name0;
     bool timerstarted = false;// trigger the timer for flower to grow
-    bool ishover = false;
+    public static bool ispicked = true;
     float timetracker = 0;
+    
+    
+    //resource tracking variables 
+    public TMP_Text money;
+    public TMP_Dropdown seeds;
+    public TMP_Dropdown flowers;
+    public static int moneyVal = 100;
+    public static int seedsVal = 0;
+    public static int flowersVal = 0;
+
     void Start()
     {
         name0 = gameObject.name;
@@ -24,38 +35,46 @@ public class plant_flower : MonoBehaviour
         z = GameObject.Find(name0).transform.position.z;
         Debug.Log("plantflower obj name: " + name + "plantflower obj zpos: " + z);
 
-
+        clone = Instantiate(flower, new Vector3(x, -100, z), Quaternion.identity);
+        Debug.Log("plantflower obj name: " + clone.name + "plantflower obj xpos: " + clone.transform.position.x);
+        Debug.Log("plantflower obj name: " + clone.name + "plantflower obj ypos: " + clone.transform.position.y);
+        Debug.Log("plantflower obj name: " + clone.name + "plantflower obj zpos: " + clone.transform.position.z);
 
     }
 
     // Update is called once per frame
     void OnMouseEnter()//using on mouse enter instead of on mouse over so timerStarted stays true
     {
-        ishover = true;
-        Debug.Log("begin mouse enter is hover?: " + ishover);
+        Debug.Log("begin mouse enter is hover?: " + ispicked);
        
     }
     void OnMouseOver()
     {
-        Debug.Log("update is hover?: " + ishover);
+        Debug.Log("update is hover?: " + ispicked);
         if (Input.GetMouseButtonDown(0))// when clicked delete button and replace with plants after some time
         {
 
+            
             transform.position = new Vector3(x,-100,z);
             waitflower();
-            
- 
+            ispicked = false;
+
+
+
 
         }
     }
     private void OnMouseExit()
     {
-        ishover = false;
+        //ispicked = false;
 
     }
     void Update()
     {
- 
+        if (ispicked == true)
+        {
+            transform.position = new Vector3(x, y, z);
+        }
     }
     void flowerInstantiator()
     {
@@ -73,18 +92,17 @@ public class plant_flower : MonoBehaviour
             timetracker = 0;
 
         }*/
+        clone.transform.position= new Vector3(x, y, z);
 
-        clone = Instantiate(flower, new Vector3(x, y, z), Quaternion.identity);
-        Debug.Log("plantflower obj name: " + clone.name + "plantflower obj xpos: " + clone.transform.position.x);
-        Debug.Log("plantflower obj name: " + clone.name + "plantflower obj ypos: " + clone.transform.position.y);
-        Debug.Log("plantflower obj name: " + clone.name + "plantflower obj zpos: " + clone.transform.position.z);
-        Destroy(GameObject.Find(name0));
+
+
     }
    
    void waitflower()
    {
         Debug.Log("waitflower called");
-        if (!IsInvoking(nameof(flowerInstantiator))){
+        ispicked = false;
+        if (!IsInvoking(nameof(flowerInstantiator))){//
             Invoke(nameof(flowerInstantiator), growthtime);
         }
 
