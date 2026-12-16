@@ -3,7 +3,6 @@ using UnityEngine.SceneManagement;
 
 public class debuggingkeys : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void FixedUpdate()
     {
         int currentScene = SceneManager.GetActiveScene().buildIndex;
@@ -19,7 +18,7 @@ public class debuggingkeys : MonoBehaviour
     }
     int getNextScene(int scene)
     {
-        int nextscene = (scene + 1) % 3;
+        int nextscene = (scene + 1) % 2;
         return nextscene;
             
     }
