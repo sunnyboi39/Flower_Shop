@@ -2,10 +2,11 @@ using UnityEngine;
 
 public class flowerstates
 {
-    enum FlowerState
+    public enum FlowerState
     {
         Picked,
         Grown,
         Dead
     }
+    public static FlowerState flowerstate;
 }

@@ -30,8 +30,11 @@ public class plant_flower : MonoBehaviour
     public static int[] seedsVal = {0,0,0,0 };//0-daisies 1-hya 2-black 3-red
     public static int[] flowersVal = { 0, 0, 0, 0 };//0-daisies 1-hya 2-black 3-red
 
+    
+
     void Start()
     {
+        flowerstates.flowerstate = flowerstates.FlowerState.Picked;
         money.text = "Money: " + moneyVal;
         name0 = gameObject.name;
        
@@ -152,6 +155,7 @@ public class plant_flower : MonoBehaviour
                 transform.position = new Vector3(x, -100, z);
                 //seedsVal[0] -= 4;
                 waitflower();
+                flowerstates.flowerstate = flowerstates.FlowerState.Grown;
             }
             else
             {
@@ -175,6 +179,8 @@ public class plant_flower : MonoBehaviour
                 transform.position = new Vector3(x, -100, z);
                 //seedsVal[0] -= 4;
                 waitflower();
+                flowerstates.flowerstate = flowerstates.FlowerState.Grown;
+
 
             }
             else
@@ -199,6 +205,8 @@ public class plant_flower : MonoBehaviour
                 transform.position = new Vector3(x, -100, z);
                 //seedsVal[0] -= 4;
                 waitflower();
+                flowerstates.flowerstate = flowerstates.FlowerState.Grown;
+
 
 
 
@@ -222,7 +230,7 @@ public class plant_flower : MonoBehaviour
                 transform.position = new Vector3(x, -100, z);
                 //seedsVal[0] -= 4;
                 waitflower();
-
+                flowerstates.flowerstate = flowerstates.FlowerState.Grown;
 
             }
             else
@@ -230,6 +238,7 @@ public class plant_flower : MonoBehaviour
                 feedback.text = "Not enough seeds!";
 
             }
+
         }
     }
 }
