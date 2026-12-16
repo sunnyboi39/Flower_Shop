@@ -1041,6 +1041,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::movecamera
   moveSpeed: 5
+  height: 10
 --- !u!1001 &342670152
 PrefabInstance:
   m_ObjectHideFlags: 0

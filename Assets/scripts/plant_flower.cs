@@ -23,11 +23,12 @@ public class plant_flower : MonoBehaviour
     public TMP_Dropdown seeds;
     public TMP_Dropdown flowers;
     public static int moneyVal = 100;
-    public static int[] seedsVal = {0,0,0,0 };
-    public static int flowersVal = 0;
+    public static int[] seedsVal = {0,0,0,0 };//0-daisies 1-hya 2-black 3-red
+    public static int[] flowersVal = { 0, 0, 0, 0 };//0-daisies 1-hya 2-black 3-red
 
     void Start()
     {
+        money.text = "Money: " + moneyVal;
         name0 = gameObject.name;
        
         x = GameObject.Find(name0).transform.position.x;
@@ -66,7 +67,7 @@ public class plant_flower : MonoBehaviour
             else
             {
                 feedback.text = "not enough seeds!";
-                feedbacktimer();
+                //feedbacktimer();
             }
 
 
@@ -84,6 +85,12 @@ public class plant_flower : MonoBehaviour
         if (ispicked == true)
         {
             transform.position = new Vector3(x, y, z);
+        }
+
+        money.text = "Money: " + moneyVal;
+        if (feedback.text != "")
+        {
+            feedbacktimer();
         }
     }
     void flowerInstantiator()
@@ -125,7 +132,7 @@ public class plant_flower : MonoBehaviour
         feedback.text = "";
         
     }
-    void feedbacktimer()
+    public void feedbacktimer()
     {
         if (!IsInvoking(nameof(feedbackclear))){
             Invoke(nameof(feedbackclear), feedbacktime);

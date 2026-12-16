@@ -2,11 +2,10 @@ using UnityEngine;
 
 public class flowerstates
 {
-    enum FlowerType
+    enum FlowerState
     {
-        RedRose,
-        BlackRose,
-        Daisy,
-        Hyacinth
+        Picked,
+        Grown,
+        Dead
     }
 }

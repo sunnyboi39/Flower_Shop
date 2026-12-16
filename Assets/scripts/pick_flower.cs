@@ -30,7 +30,7 @@ public class pick_flower : MonoBehaviour
         {
 
             transform.position = new Vector3(x, -100, z);
-            plant_flower.flowersVal += 4;
+            plant_flower.flowersVal[0] += 4;
             plant_flower.ispicked = true;
             Debug.Log("flowersval: " + plant_flower.flowersVal);
 
