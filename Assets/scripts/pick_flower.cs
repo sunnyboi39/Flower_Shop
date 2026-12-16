@@ -1,14 +1,22 @@
 using System.Runtime.CompilerServices;
+using TMPro;
 using UnityEngine;
 
 public class pick_flower : MonoBehaviour
 {
     public GameObject flower;
+    public TMP_Dropdown seedsdrop;
+    public TMP_Dropdown flowerdrop;
+
+    public TMP_Text feedback;
+    public TMP_Text seedslable;
+
     GameObject clone;
     float x;
     float y;
     float z;
     string name0;
+    int val;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -46,4 +54,6 @@ public class pick_flower : MonoBehaviour
     {
         
     }
+
+    
 }

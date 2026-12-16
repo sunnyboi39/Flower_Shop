@@ -17,11 +17,15 @@ public class plant_flower : MonoBehaviour
     float timetracker = 0;
     public TMP_Text feedback;
     float feedbacktime=2;
-    
+    public TMP_Text seedslable;
+
+    public TMP_Dropdown seedsdrop;
+    public TMP_Dropdown flowerdrop;
+    int val;
+
     //resource tracking variables 
     public TMP_Text money;
-    public TMP_Dropdown seeds;
-    public TMP_Dropdown flowers;
+    
     public static int moneyVal = 100;
     public static int[] seedsVal = {0,0,0,0 };//0-daisies 1-hya 2-black 3-red
     public static int[] flowersVal = { 0, 0, 0, 0 };//0-daisies 1-hya 2-black 3-red
@@ -57,18 +61,19 @@ public class plant_flower : MonoBehaviour
         if (Input.GetMouseButtonDown(0))// when clicked delete button and replace with plants after some time
         {
 
-            if (seedsVal[0] >= 4)
+            /*if (seedsVal[0] >= 4)
             {
                 transform.position = new Vector3(x, -100, z);
-                seedsVal[0] -= 4;
+                //seedsVal[0] -= 4;
                 waitflower();
-                ispicked = false;
+                ispicked = false;//replace with enum
             }
             else
             {
                 feedback.text = "not enough seeds!";
                 //feedbacktimer();
-            }
+            }*/
+            plantflowers();
 
 
 
@@ -96,20 +101,9 @@ public class plant_flower : MonoBehaviour
     void flowerInstantiator()
     {
         Debug.Log("flower instantiator started");
-        /*timerstarted = true;
-        timetracker += Time.deltaTime;
-            
-        if (timetracker >= growthtime)
-        {
-            clone = Instantiate(flower, new Vector3(x, y, z), Quaternion.identity);
-            Debug.Log("plantflower obj name: " + clone.name + "plantflower obj xpos: " + clone.transform.position.x);
-            Debug.Log("plantflower obj name: " + clone.name + "plantflower obj ypos: " + clone.transform.position.y);
-            Debug.Log("plantflower obj name: " + clone.name + "plantflower obj zpos: " + clone.transform.position.z);
-            timerstarted = false;
-            timetracker = 0;
-
-        }*/
+     
         clone.transform.position= new Vector3(x, y, z);
+        //place grown enum here
 
 
 
@@ -136,6 +130,106 @@ public class plant_flower : MonoBehaviour
     {
         if (!IsInvoking(nameof(feedbackclear))){
             Invoke(nameof(feedbackclear), feedbacktime);
+        }
+    }
+
+    public void plantflowers()
+    {
+        if (gameObject.name.Contains("daisies"))//0-daisies 1-hya 2-black 3-red
+        {
+            if (plant_flower.seedsVal[0] >= 4)
+            {
+
+                plant_flower.seedsVal[0] -= 4;
+                val = plant_flower.seedsVal[0];
+
+                seedsdrop.options[0].text = "Seeds- Daisies: " + plant_flower.seedsVal[0];
+
+                if (seedsdrop.value == 0)
+                {
+                    seedslable.text = "Seeds- Daisies: " + plant_flower.seedsVal[0];
+                }
+                transform.position = new Vector3(x, -100, z);
+                //seedsVal[0] -= 4;
+                waitflower();
+            }
+            else
+            {
+                feedback.text = "Not enough seeds!";
+
+            }
+        }
+        else if (gameObject.name.Contains("hya"))
+        {
+            if (plant_flower.seedsVal[1] >= 1)
+            {
+                plant_flower.seedsVal[1] -= 4;
+                val = plant_flower.seedsVal[1];
+
+                seedsdrop.options[1].text = "Seeds- Hyacinth: " + plant_flower.seedsVal[1];
+
+                if (seedsdrop.value == 1)
+                {
+                    seedslable.text = "Seeds- Hyacinth: " + plant_flower.seedsVal[1];
+                }
+                transform.position = new Vector3(x, -100, z);
+                //seedsVal[0] -= 4;
+                waitflower();
+
+            }
+            else
+            {
+                feedback.text = "Not enough seeds!";
+
+            }
+        }
+        else if (gameObject.name.Contains("black roses"))
+        {
+            if (plant_flower.seedsVal[2] >= 4)
+            {
+                plant_flower.seedsVal[2] -= 4;
+                val = plant_flower.seedsVal[2];
+
+                seedsdrop.options[2].text = "Seeds- Black Roses: " + plant_flower.seedsVal[2];
+
+                if (seedsdrop.value == 2)
+                {
+                    seedslable.text = "Seeds- Black Roses: " + plant_flower.seedsVal[2];
+                }
+                transform.position = new Vector3(x, -100, z);
+                //seedsVal[0] -= 4;
+                waitflower();
+
+
+
+            }
+            else
+            {
+                feedback.text = "Not enough seeds!";
+
+            }
+        }
+        else
+        {
+            if (plant_flower.seedsVal[3] >= 4)
+            {
+                plant_flower.seedsVal[3] -= 4;
+                val = plant_flower.seedsVal[3];
+
+                seedsdrop.options[3].text = "Seeds- Red Roses: " + plant_flower.seedsVal[3];
+
+                if (seedsdrop.value==3) { seedslable.text = "Seeds- Red Roses: " + plant_flower.seedsVal[3]; }
+                transform.position = new Vector3(x, -100, z);
+                //seedsVal[0] -= 4;
+                waitflower();
+
+
+            }
+            else
+            {
+                feedback.text = "Not enough seeds!";
+
+            }
         }
     }
 }
