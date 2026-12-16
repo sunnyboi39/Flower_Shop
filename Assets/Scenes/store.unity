@@ -3293,7 +3293,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 590213525}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 849435137}
+        m_TargetAssemblyTypeName: switchcamera, Assembly-CSharp
+        m_MethodName: Exitstation
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &590213525
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3980,6 +3992,54 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2099184297541273860, guid: 585ba786e8a126343aeea9729f5fde9e, type: 3}
   m_PrefabInstance: {fileID: 881879235}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &849435136
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 849435138}
+  - component: {fileID: 849435137}
+  m_Layer: 0
+  m_Name: switchcamera
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &849435137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 849435136}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55e827b2f7ad8ce419c1214e0a36b8bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::switchcamera
+  storecamobj: {fileID: 0}
+  storecam: {fileID: 0}
+  stationcamobj: {fileID: 0}
+  stationcam: {fileID: 0}
+--- !u!4 &849435138
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 849435136}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -19.45106, y: 40.1, z: -9.36381}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &850911274 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2099184297541273860, guid: 585ba786e8a126343aeea9729f5fde9e, type: 3}
@@ -5743,7 +5803,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 200, y: -140}
+  m_AnchoredPosition: {x: 50, y: -140}
   m_SizeDelta: {x: 130, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1284381703
@@ -5789,7 +5849,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1284381704}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 849435137}
+        m_TargetAssemblyTypeName: switchcamera, Assembly-CSharp
+        m_MethodName: tostation
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1284381704
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10562,3 +10634,4 @@ SceneRoots:
   - {fileID: 256660504}
   - {fileID: 275784329}
   - {fileID: 166094372}
+  - {fileID: 849435138}
