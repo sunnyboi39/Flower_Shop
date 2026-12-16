@@ -10,6 +10,7 @@ public class SunriseAndSunset : MonoBehaviour
     int longHand = 0;//minute of the hour
     float timepast = 0;
     float frametime = 0; //storing delta time
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

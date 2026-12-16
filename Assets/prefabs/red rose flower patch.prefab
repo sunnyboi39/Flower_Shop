@@ -71,7 +71,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::pick_flower
   flower: {fileID: 0}
-  growthtime: 0
+  seedsdropobj: {fileID: 0}
+  seedsdrop: {fileID: 0}
+  flowerdropobj: {fileID: 0}
+  flowerdrop: {fileID: 0}
+  feedback: {fileID: 0}
+  feedbackobj: {fileID: 0}
+  seedslable: {fileID: 0}
+  seedslableobj: {fileID: 0}
+  flowerlable: {fileID: 0}
+  flowerlableobj: {fileID: 0}
+  flowerstate: 0
 --- !u!1001 &56851151938284142
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -140,7 +150,8 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: -6095695291740324709, guid: 25f6b3f9347e83047bc8481037fdb53b, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -218,7 +229,8 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: -6095695291740324709, guid: 25f6b3f9347e83047bc8481037fdb53b, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -296,7 +308,8 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: -6095695291740324709, guid: 25f6b3f9347e83047bc8481037fdb53b, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -374,7 +387,8 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: -6095695291740324709, guid: 25f6b3f9347e83047bc8481037fdb53b, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

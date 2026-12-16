@@ -17,7 +17,7 @@ public class plant_flower : MonoBehaviour
     public static bool ispicked = true;
     float timetracker = 0;
     public TMP_Text feedback;
-    float feedbacktime=2;
+    float feedbacktime=5;
     public TMP_Text seedslable;
 
     public TMP_Dropdown seedsdrop;
