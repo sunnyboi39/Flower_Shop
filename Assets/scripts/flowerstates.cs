@@ -6,7 +6,8 @@ public class flowerstates
     {
         Picked,
         Grown,
+        Underground,
         Dead
     }
-    public static FlowerState flowerstate;
+    
 }

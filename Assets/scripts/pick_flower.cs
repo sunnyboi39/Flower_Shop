@@ -2,6 +2,7 @@ using System.Runtime.CompilerServices;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static flowerstates;
 public class pick_flower : MonoBehaviour
 {
     public GameObject flower;
@@ -29,6 +30,8 @@ public class pick_flower : MonoBehaviour
     float z;
     string name0;
     int val;
+
+    public FlowerState flowerstate;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -82,8 +85,8 @@ public class pick_flower : MonoBehaviour
     void pickflowers()
 
     {
-        Debug.Log("pick flowers flower state: "+ flowerstates.flowerstate);
-        if (gameObject.name.Contains("daisy")&& (flowerstates.flowerstate == flowerstates.FlowerState.Grown))//0-daisies 1-hya 2-black 3-red
+        Debug.Log("pick flowers flower state: "+ flowerstate);
+        if (gameObject.name.Contains("daisy")&& (flowerstate == FlowerState.Grown))//0-daisies 1-hya 2-black 3-red
         {
             plant_flower.flowersVal[0] += 4;
             val = plant_flower.flowersVal[0];
@@ -96,13 +99,13 @@ public class pick_flower : MonoBehaviour
             }
             transform.position = new Vector3(x, -100, z);
 
-            flowerstates.flowerstate = flowerstates.FlowerState.Picked;
+            flowerstate = FlowerState.Picked;
 
 
 
 
         }
-        else if (gameObject.name.Contains("hya") && flowerstates.flowerstate == flowerstates.FlowerState.Grown)//0-daisies 1-hya 2-black 3-red
+        else if (gameObject.name.Contains("hya") && flowerstate == FlowerState.Grown)//0-daisies 1-hya 2-black 3-red
         {
             plant_flower.flowersVal[1] += 4;
             val = plant_flower.flowersVal[1];
@@ -115,13 +118,13 @@ public class pick_flower : MonoBehaviour
             }
             transform.position = new Vector3(x, -100, z);
 
-            flowerstates.flowerstate = flowerstates.FlowerState.Picked;
+            flowerstate = FlowerState.Picked;
 
 
 
 
         }
-        else if (gameObject.name.Contains("black rose") && flowerstates.flowerstate == flowerstates.FlowerState.Grown)//0-daisies 1-hya 2-black 3-red
+        else if (gameObject.name.Contains("black rose") && flowerstate == FlowerState.Grown)//0-daisies 1-hya 2-black 3-red
         {
             plant_flower.flowersVal[2] += 4;
             val = plant_flower.flowersVal[2];
@@ -134,13 +137,13 @@ public class pick_flower : MonoBehaviour
             }
             transform.position = new Vector3(x, -100, z);
 
-            flowerstates.flowerstate = flowerstates.FlowerState.Picked;
+            flowerstate = FlowerState.Picked;
 
 
 
 
         }
-        else if (gameObject.name.Contains("red rose") && flowerstates.flowerstate == flowerstates.FlowerState.Grown)//0-daisies 1-hya 2-black 3-red
+        else if (gameObject.name.Contains("red rose") && flowerstate == FlowerState.Grown)//0-daisies 1-hya 2-black 3-red
         {
             plant_flower.flowersVal[3] += 4;
             val = plant_flower.flowersVal[3];
@@ -153,7 +156,7 @@ public class pick_flower : MonoBehaviour
             }
             transform.position = new Vector3(x, -100, z);
 
-            flowerstates.flowerstate = flowerstates.FlowerState.Picked;
+            flowerstate = FlowerState.Picked;
 
 
 

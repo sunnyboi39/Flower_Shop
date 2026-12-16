@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
+using static flowerstates;
 
 public class plant_flower : MonoBehaviour
 {
@@ -30,11 +31,13 @@ public class plant_flower : MonoBehaviour
     public static int[] seedsVal = {0,0,0,0 };//0-daisies 1-hya 2-black 3-red
     public static int[] flowersVal = { 0, 0, 0, 0 };//0-daisies 1-hya 2-black 3-red
 
+    public FlowerState plantflowerstate;
+
     
 
     void Start()
     {
-        flowerstates.flowerstate = flowerstates.FlowerState.Picked;
+       
         money.text = "Money: " + moneyVal;
         name0 = gameObject.name;
        
@@ -49,6 +52,9 @@ public class plant_flower : MonoBehaviour
         Debug.Log("plantflower obj name: " + clone.name + "plantflower obj xpos: " + clone.transform.position.x);
         Debug.Log("plantflower obj name: " + clone.name + "plantflower obj ypos: " + clone.transform.position.y);
         Debug.Log("plantflower obj name: " + clone.name + "plantflower obj zpos: " + clone.transform.position.z);
+        plantflowerstate = FlowerState.Underground;
+        clone.GetComponent<pick_flower>().flowerstate = plantflowerstate;
+
 
     }
 
@@ -90,7 +96,7 @@ public class plant_flower : MonoBehaviour
     }
     void Update()
     {
-        if (ispicked == true)
+        if (clone.GetComponent<pick_flower>().flowerstate==FlowerState.Picked)
         {
             transform.position = new Vector3(x, y, z);
         }
@@ -155,7 +161,8 @@ public class plant_flower : MonoBehaviour
                 transform.position = new Vector3(x, -100, z);
                 //seedsVal[0] -= 4;
                 waitflower();
-                flowerstates.flowerstate = flowerstates.FlowerState.Grown;
+                plantflowerstate = FlowerState.Grown;
+                clone.GetComponent<pick_flower>().flowerstate = plantflowerstate;
             }
             else
             {
@@ -179,7 +186,8 @@ public class plant_flower : MonoBehaviour
                 transform.position = new Vector3(x, -100, z);
                 //seedsVal[0] -= 4;
                 waitflower();
-                flowerstates.flowerstate = flowerstates.FlowerState.Grown;
+                plantflowerstate = FlowerState.Grown;
+                clone.GetComponent<pick_flower>().flowerstate = plantflowerstate;
 
 
             }
@@ -205,8 +213,8 @@ public class plant_flower : MonoBehaviour
                 transform.position = new Vector3(x, -100, z);
                 //seedsVal[0] -= 4;
                 waitflower();
-                flowerstates.flowerstate = flowerstates.FlowerState.Grown;
-
+                plantflowerstate = FlowerState.Grown;
+                clone.GetComponent<pick_flower>().flowerstate = plantflowerstate;
 
 
 
@@ -230,8 +238,8 @@ public class plant_flower : MonoBehaviour
                 transform.position = new Vector3(x, -100, z);
                 //seedsVal[0] -= 4;
                 waitflower();
-                flowerstates.flowerstate = flowerstates.FlowerState.Grown;
-
+                plantflowerstate = FlowerState.Grown;
+                clone.GetComponent<pick_flower>().flowerstate = plantflowerstate;
             }
             else
             {
@@ -242,3 +250,4 @@ public class plant_flower : MonoBehaviour
         }
     }
 }
+//https://discussions.unity.com/t/how-to-access-a-script-on-a-prefab-clone/618462
