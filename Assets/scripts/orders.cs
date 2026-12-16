@@ -39,9 +39,9 @@ public class orders : MonoBehaviour
         gardencam = gardencamobj.GetComponent<Camera>();
 
         storeparent = GameObject.Find("storeparent");
-        store = storeparent.transform.GetChild(0).gameObject;// first child object
-
-        SceneManager.LoadScene(1);//load store scence
+        //store = storeparent.transform.GetChild(0).gameObject;// first child object
+        
+       // SceneManager.LoadScene(1);//load store scence
         //store.SetActive(false);
 
         //store = GameObject.Find("store");

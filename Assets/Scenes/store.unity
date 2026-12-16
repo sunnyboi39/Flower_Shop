@@ -3591,7 +3591,6 @@ GameObject:
   m_Component:
   - component: {fileID: 769309891}
   - component: {fileID: 769309890}
-  - component: {fileID: 769309889}
   - component: {fileID: 769309888}
   m_Layer: 0
   m_Name: flowerstationCamera
@@ -3644,14 +3643,6 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!81 &769309889
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 769309887}
-  m_Enabled: 1
 --- !u!20 &769309890
 Camera:
   m_ObjectHideFlags: 0
@@ -4816,6 +4807,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1004006457}
   m_CullTransparentMesh: 1
+--- !u!1 &1006879109
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1006879111}
+  - component: {fileID: 1006879110}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1006879110
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1006879109}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00e629d64390680449d20c7d42e029dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  music: {fileID: 8300000, guid: 06d9e4e89c0e03544aebe3bd9f25d64c, type: 3}
+  moneyobj: {fileID: 0}
+  money: {fileID: 92453655}
+  seedsdropobj: {fileID: 0}
+  seedsdrop: {fileID: 1346008607}
+  flowerdropobj: {fileID: 0}
+  flowerdrop: {fileID: 1660091223}
+  feedback: {fileID: 0}
+  feedbackobj: {fileID: 0}
+  seedslable: {fileID: 0}
+  seedslableobj: {fileID: 0}
+  flowerlable: {fileID: 0}
+  flowerlableobj: {fileID: 0}
+--- !u!4 &1006879111
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1006879109}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -6.34063, y: 0, z: -23.52617}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1016643381
 GameObject:
   m_ObjectHideFlags: 0
@@ -11105,3 +11153,4 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 168172119}
+  - {fileID: 1006879111}

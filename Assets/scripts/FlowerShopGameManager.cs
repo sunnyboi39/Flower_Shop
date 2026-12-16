@@ -1,11 +1,14 @@
 using TMPro;
 using UnityEngine;
+using static Unity.VisualScripting.Member;
 
 public class GameManager : MonoBehaviour
 {
     //resource tracking variables 
     
     public static GameManager Instance { get; private set; }
+    public AudioClip music;
+    AudioSource source;
     public GameObject moneyobj;
     public TMP_Text money;
     public GameObject seedsdropobj;
@@ -37,9 +40,14 @@ public class GameManager : MonoBehaviour
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    
+    
+
+    
+    
     void Start()
     {
-        flowerdropobj = GameObject.Find("flowers");
+       /* flowerdropobj = GameObject.Find("flowers");
         flowerdrop = flowerdropobj.GetComponent<TMP_Dropdown>();
 
         seedsdropobj = GameObject.Find("Seeds");
@@ -57,13 +65,19 @@ public class GameManager : MonoBehaviour
         feedback = feedbackobj.GetComponent<TMP_Text>();
 
         moneyobj = GameObject.Find("money");
-        money = moneyobj.GetComponent<TMP_Text>();
+        money = moneyobj.GetComponent<TMP_Text>();*/
+
+        source = gameObject.AddComponent<AudioSource>();
+        source.clip = music;
+        source.loop = true;
+        source.playOnAwake = true;
+        source.Play();
 
 
     }
 
     // Update is called once per frame
-    void Update()
+  /*  void Update()
     {
         money.text = "Money: " + plant_flower.moneyVal;
 
@@ -126,7 +140,7 @@ public class GameManager : MonoBehaviour
         flowerdrop.options[1].text = "Flowers- Hyacinth: " + plant_flower.flowersVal[1];
         flowerdrop.options[2].text = "Flowers- Black Roses: " + plant_flower.flowersVal[2];
         flowerdrop.options[3].text = "Flowers- Red Roses: " + plant_flower.flowersVal[3];
-    }
+    }*/
 
 
 
